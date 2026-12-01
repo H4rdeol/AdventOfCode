@@ -6,7 +6,7 @@ fn main() {
 	let file_content = match read_to_string(&args[1]) {
 		Ok(buffer) => buffer,
 		Err(e) => {
-			eprintln!("Error trying to open/read the file: {e}");
+			eprintln!("Error: {}", e.to_string());
 			return;
 		}
 	};
