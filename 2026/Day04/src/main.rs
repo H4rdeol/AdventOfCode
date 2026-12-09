@@ -42,6 +42,33 @@ fn first_part(file_content: &str) {
 	println!("First part result: {}", sol);
 }
 
+fn second_part(file_content: &str) {
+	let barcode: String = file_content.lines()
+		.join("\n")
+		.chars()
+		.filter(|c| *c != '\n')
+		.collect();
+
+	for i in 0..barcode.len() - 1 {
+		let mut parts: Vec<&str> = Vec::new();
+
+		for j in (0..barcode.len()).step_by(i + 1) {
+			if j+i+1 >= barcode.len() {
+				parts.push(&barcode[j..barcode.len()]);
+			} else {
+				parts.push(&barcode[j..j+i+1]);
+			}
+		}
+
+		if parts.iter().enumerate().all(| (idx, patt) | parts.iter()
+			.nth(idx + 1).unwrap_or(&parts[0]).chars()
+			.zip(patt.chars()).all( |(k, c)| c == '?' || c == k || k == '?')) {
+				println!("Second part result: {}", i + 1);
+				break;
+		}
+	}
+}
+
 fn main() {
 	let args: Vec<String> = std::env::args().collect();
 
@@ -54,4 +81,5 @@ fn main() {
 	};
 
 	first_part(&file_content);
+	second_part(&file_content);
 }
