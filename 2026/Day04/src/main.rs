@@ -1,5 +1,4 @@
 use std::{ fs::read_to_string };
-use itertools::Itertools;
 
 fn find_size(barcode: &str) -> usize {
 	for i in 0..barcode.len() - 1 {
@@ -30,7 +29,7 @@ fn find_size(barcode: &str) -> usize {
 			return i + 1;
 		}
 	}
-	
+
 	barcode.len()
 }
 
@@ -46,9 +45,7 @@ fn first_part(file_content: &str) {
 }
 
 fn second_part(file_content: &str) {
-	let barcode: String = file_content.lines()
-		.join("\n")
-		.chars()
+	let barcode: String = file_content.chars()
 		.filter(|c| *c != '\n')
 		.collect();
 
